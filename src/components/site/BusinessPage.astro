@@ -8,6 +8,7 @@ import { imageFor, imageAlt } from '../../data/images';
 
 interface Props { lang: Lang; view?: BizView; personalHref: string }
 const { lang, view = 'home', personalHref } = Astro.props;
+const zh = lang === 'zh';
 const d = getBusiness(lang);
 const v = d.views[view];
 const s = d.shared;
@@ -15,8 +16,14 @@ const nav = bizNav(lang);
 const byId = (id: string) => d.cases.find((c) => c.id === id)!;
 const featured = (v.work?.featuredIds ?? []).map(byId);
 const rest = (v.work?.restIds ?? []).map(byId);
-// Dialogs are only rendered for the cases shown on this page.
-const pageCases = [...featured, ...rest];
+// Dialogs are rendered for every case referenced on this page (featured, rest, panel, services).
+const pageCaseIds = Array.from(new Set([
+  ...(v.work?.featuredIds ?? []),
+  ...(v.work?.restIds ?? []),
+  ...(v.panel?.systems.map((x) => x.id) ?? []),
+  ...(v.services?.items.map((x) => x.caseId).filter(Boolean) ?? [])
+]));
+const pageCases = pageCaseIds.map(byId);
 const shortName = (title: string) => title.split(/[:：]/)[0];
 const order = v.workFirst ? ['work', 'services'] : ['services', 'work'];
 // Set PUBLIC_WEB3FORMS_KEY (from web3forms.com) at build time to enable the inquiry form.
@@ -29,11 +36,11 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
 
   <section class="b-hero">
     <p class="b-chip"><span class="dot" aria-hidden="true"></span>{v.chip}</p>
-    <h1 class="b-h1">{v.h1a} <span>{v.h1b}</span></h1>
+    <h1 class="b-h1">{v.h1a}<span>{v.h1b}</span></h1>
     <p class="b-intro">{v.intro}</p>
     <div class="b-ctas">
       <a class="btn btn-primary btn-lg" href="#contact">{d.ui.cta1}</a>
-      <a class="btn btn-soft btn-lg" href={v.cta2.href}>{v.cta2.label} →</a>
+      <a class="btn btn-soft btn-lg" href={v.cta2.href} target={v.cta2.href.startsWith('http') ? '_blank' : undefined} rel={v.cta2.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{v.cta2.label} {v.cta2.href.startsWith('http') ? '↗' : '→'}</a>
     </div>
   </section>
 
@@ -116,7 +123,7 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
               <span class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={x.icon}></path></svg></span>
               <h3>{x.h}</h3>
               <p>{x.p}</p>
-              {x.caseId && <button class="link-btn" type="button" data-open={`case-${x.caseId}`} aria-haspopup="dialog">{d.ui.example}: {shortName(byId(x.caseId).title)} →</button>}
+              {x.caseId && <button class="link-btn" type="button" data-open={`case-${x.caseId}`} aria-haspopup="dialog">{d.ui.example}{zh ? '：' : ': '}{shortName(byId(x.caseId).title)} →</button>}
             </li>
           ))}
         </ul>
@@ -205,7 +212,16 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
         </a>
       </div>
       <dl class="facts">
-        {s.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+        {s.facts.map((f) => (
+          <div>
+            <dt>{f.k}</dt>
+            <dd>
+              {'href' in f && f.href ? (
+                <a href={f.href} target="_blank" rel="noopener noreferrer" style="color: var(--primary-text); text-decoration: none; font-weight: 600">{f.v} ↗</a>
+              ) : f.v}
+            </dd>
+          </div>
+        ))}
       </dl>
     </section>
   )}
@@ -283,7 +299,7 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
           <div>
             <h3 class="modal-h3">{d.ui.stack}</h3>
             <ul class="modal-stack">{c.stack.map((x) => <li class="chip">{x}</li>)}</ul>
-            {c.link && <ul class="modal-links"><li><a href={c.link.h}>{c.link.l} ↗</a></li></ul>}
+            {c.link && <ul class="modal-links"><li><a href={c.link.h} target="_blank" rel="noopener noreferrer">{c.link.l} ↗</a></li></ul>}
           </div>
         </div>
         <div class="modal-foot">

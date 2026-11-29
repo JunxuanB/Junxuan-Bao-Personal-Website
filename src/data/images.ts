@@ -12,8 +12,14 @@ import luminoreHome from '../assets/luminore/home-en.jpg';
 import luminoreBoardZh from '../assets/luminore/standard-zh.jpg';
 import luminoreDuelZh from '../assets/luminore/duel-zh.jpg';
 import luminoreHomeZh from '../assets/luminore/home-zh.jpg';
+import halfbizPay from '../assets/halfbiz/pay-en.webp';
+import halfbizTicket from '../assets/halfbiz/ticket-en.webp';
+import halfbizLoyalty from '../assets/halfbiz/loyalty-en.webp';
+import halfbizPayZh from '../assets/halfbiz/pay-zh.webp';
+import halfbizTicketZh from '../assets/halfbiz/ticket-zh.webp';
+import halfbizLoyaltyZh from '../assets/halfbiz/loyalty-zh.webp';
 
-// Images reused from the EaseCation website (easecation.net).
+// Project screenshots (EaseCation, Luminore and HalfBiz).
 export const images: Record<ImageKey, ImageMetadata> = {
   myecHome,
   myecSupport,
@@ -23,14 +29,20 @@ export const images: Record<ImageKey, ImageMetadata> = {
   easecationCity,
   luminoreBoard,
   luminoreDuel,
-  luminoreHome
+  luminoreHome,
+  halfbizPay,
+  halfbizTicket,
+  halfbizLoyalty
 };
 
 // Screenshots that exist in a Chinese version.
 const imagesZh: Partial<Record<ImageKey, ImageMetadata>> = {
   luminoreBoard: luminoreBoardZh,
   luminoreDuel: luminoreDuelZh,
-  luminoreHome: luminoreHomeZh
+  luminoreHome: luminoreHomeZh,
+  halfbizPay: halfbizPayZh,
+  halfbizTicket: halfbizTicketZh,
+  halfbizLoyalty: halfbizLoyaltyZh
 };
 
 export const imageFor = (key: ImageKey, lang: Lang): ImageMetadata => (lang === 'zh' && imagesZh[key]) || images[key];
@@ -44,5 +56,8 @@ export const imageAlt: Record<ImageKey, { en: string; zh: string }> = {
   easecationCity: { en: 'A city built in EaseCation', zh: 'EaseCation 中的城市建筑' },
   luminoreBoard: { en: 'Luminore standard game on iPad, with three AI players', zh: 'Luminore 标准模式对局（iPad），对手为三名 AI' },
   luminoreDuel: { en: 'Luminore Duel ruleset on iPad', zh: 'Luminore 对决模式（iPad）' },
-  luminoreHome: { en: 'Luminore home screen: tutorial, local network, Internet and nearby play', zh: 'Luminore 首页：教程、局域网、互联网与近场联机' }
+  luminoreHome: { en: 'Luminore home screen: tutorial, local network, Internet and nearby play', zh: 'Luminore 首页：教程、局域网、互联网与近场联机' },
+  halfbizPay: { en: 'HalfBiz Pay console', zh: 'HalfBiz 收款控制台' },
+  halfbizTicket: { en: 'HalfBiz Ticket console', zh: 'HalfBiz 售票控制台' },
+  halfbizLoyalty: { en: 'HalfBiz Loyalty console', zh: 'HalfBiz 会员控制台' }
 };

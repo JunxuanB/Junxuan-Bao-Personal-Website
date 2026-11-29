@@ -19,9 +19,9 @@ const nav = bizNav(lang);
     <span class="brand-text">{mode === 'personal' ? (zh ? '鲍俊轩' : 'Junxuan Bao') : 'JB Solutions'}</span>
   </a>
   <nav class="mode-switch" aria-label={zh ? '切换个人与公司' : 'Personal or business'}>
-    <a href={personalHref} aria-current={mode === 'personal' ? 'page' : undefined}>Personal</a>
+    <a href={personalHref} aria-current={mode === 'personal' ? 'page' : undefined}>{zh ? '个人' : 'Personal'}</a>
     <div class="biz-menu" data-biz-menu data-current={mode === 'business' ? '' : undefined}>
-      <a href={businessHref} aria-current={mode === 'business' && bizView === 'home' ? 'page' : undefined}>Business</a>
+      <a href={businessHref} aria-current={mode === 'business' && bizView === 'home' ? 'page' : undefined}>{zh ? '公司' : 'Business'}</a>
       <button class="biz-caret" type="button" aria-expanded="false" aria-controls="biz-drop" aria-label={zh ? '展开业务板块' : 'Show business sections'}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
